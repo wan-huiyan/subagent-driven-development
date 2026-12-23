@@ -1,4 +1,12 @@
 # Subagent-Driven Development
+
+> [!NOTE]
+> **Retired. Use [superpowers](https://github.com/obra/superpowers), the original of this skill.** It has a newer skill with the same name. Install it in Claude Code with `/plugin install superpowers@claude-plugins-official`, then remove this one so the two names do not clash.
+>
+> One real difference: this copy adds a parallel mode that runs independent tasks in separate git worktrees. Superpowers says [not to run implementers in parallel](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md), because of conflicts. The parallel mode here has never been timed or measured against it.
+>
+> The three prompt files used to sit outside the plugin folder, so installs did not include them. They are inside it now.
+
 [![GitHub release](https://img.shields.io/github/v/release/wan-huiyan/subagent-driven-development)](https://github.com/wan-huiyan/subagent-driven-development/releases) [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://claude.com/claude-code) [![license](https://img.shields.io/github/license/wan-huiyan/subagent-driven-development)](LICENSE) [![last commit](https://img.shields.io/github/last-commit/wan-huiyan/subagent-driven-development)](https://github.com/wan-huiyan/subagent-driven-development/commits)
 
 Single-agent implementation drifts from the spec and accumulates unchecked errors across tasks. This skill dispatches a fresh subagent per task with mandatory spec and code review gates — independent tasks run in parallel with worktree isolation.
@@ -46,9 +54,10 @@ claude plugin marketplace add wan-huiyan/subagent-driven-development
 claude plugin install subagent-driven-development@wan-huiyan-subagent-driven-development
 ```
 
-**Claude Code (git clone):**
+**Claude Code (copy install):**
 ```bash
-git clone https://github.com/wan-huiyan/subagent-driven-development.git ~/.claude/skills/subagent-driven-development
+git clone --depth 1 https://github.com/wan-huiyan/subagent-driven-development.git /tmp/subagent-driven-development
+mkdir -p ~/.claude/skills && cp -R /tmp/subagent-driven-development/plugins/subagent-driven-development ~/.claude/skills/subagent-driven-development
 ```
 
 **Cursor** (2.4+):
@@ -172,8 +181,9 @@ What this skill guarantees:
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1.1 | 2026-12-23 | Retired in favour of superpowers. Prompt files moved into the plugin folder, superpowers copyright notice added, install lines fixed |
 | 1.0.0 | 2026-03-24 | Initial release: sequential mode with two-stage review + parallel mode with worktree isolation (adapted from spawn-tasks) |
 
 ## License
 
-MIT
+MIT. Includes work from superpowers, Copyright (c) 2025 Jesse Vincent. See [LICENSE](LICENSE).
