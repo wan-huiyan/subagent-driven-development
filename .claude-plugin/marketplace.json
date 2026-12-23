@@ -10,7 +10,7 @@
       "name": "subagent-driven-development",
       "source": "./plugins/subagent-driven-development",
       "description": "Execute implementation plans with fresh subagents per task, two-stage review gates, and optional parallel mode using worktree isolation.",
-      "version": "1.1.0"
+      "version": "1.1.1"
     }
   ]
 }

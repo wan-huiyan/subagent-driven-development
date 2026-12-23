@@ -1,7 +1,7 @@
 {
   "name": "subagent-driven-development",
   "description": "Execute implementation plans by dispatching fresh subagents per task with two-stage review gates. Supports parallel mode with worktree isolation for independent tasks.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": {
     "name": "Huiyan Wan"
   },
